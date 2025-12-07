@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Figuras de Linguagem</title>
+<style>
+    body { font-family: Arial; background:#f7f7f7; padding:20px; }
+    .quiz-box { background:#fff; padding:20px; border-radius:10px;
+                max-width:600px; margin:auto; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+    .question { font-size:18px; margin-bottom:10px; }
+    .option { 
+        padding:10px; 
+        background:#ececec; 
+        margin:8px 0;
+        border-radius:5px;
+        cursor:pointer; 
+        transition:0.3s;
+    }
+    .option:hover { background:#ddd; }
+    .correct { background:#72e572 !important; }
+    .wrong { background:#ff6b6b !important; }
+    #result { font-size:20px; font-weight:bold; margin-top:20px; text-align:center; }
+    #nextBtn { 
+        margin-top:20px; 
+        display:block; 
+        padding:10px; 
+        background:#007bff; 
+        color:#fff; 
+        text-align:center;
+        border-radius:5px; 
+        cursor:pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <div id="questionBox"></div>
+    <div id="optionsBox"></div>
+    <div id="result"></div>
+    <div id="nextBtn" onclick="nextQuestion()">Próxima questão</div>
+</div>
+
+<script>
+const questions = [
+
+/* 🌟 5 METÁFORAS */
+{
+    question: "“Ela tem um coração de pedra.” — Qual figura?",
+    options: ["Metáfora", "Metonímia", "Ironia", "Eufemismo"],
+    answer: 0
+},
+{
+    question: "“O tempo é um rio que corre sem parar.”",
+    options: ["Metáfora", "Antítese", "Paradoxo", "Personificação"],
+    answer: 0
+},
+{
+    question: "“Ele é um leão quando trabalha.”",
+    options: ["Metáfora", "Comparação", "Antítese", "Ironia"],
+    answer: 0
+},
+{
+    question: "“A saudade é um buraco no peito.”",
+    options: ["Metáfora", "Hipérbole", "Ironia", "Metonímia"],
+    answer: 0
+},
+{
+    question: "“Você é a luz da minha vida.”",
+    options: ["Metáfora", "Antítese", "Comparação", "Metonímia"],
+    answer: 0
+},
+
+/* 🌟 5 COMPARAÇÕES */
+{
+    question: "“Forte como um touro.” — Qual figura?",
+    options: ["Comparação", "Metáfora", "Ironia", "Hipérbole"],
+    answer: 0
+},
+{
+    question: "“Rápido como um raio.”",
+    options: ["Comparação", "Metonímia", "Antítese", "Eufemismo"],
+    answer: 0
+},
+{
+    question: "“Branco como a neve.”",
+    options: ["Comparação", "Metáfora", "Ironia", "Paradoxo"],
+    answer: 0
+},
+{
+    question: "“Manso feito um cordeiro.”",
+    options: ["Comparação", "Antítese", "Eufemismo", "Personificação"],
+    answer: 0
+},
+{
+    question: "“Linda como o amanhecer.”",
+    options: ["Comparação", "Hipérbole", "Metáfora", "Sinestesia"],
+    answer: 0
+},
+
+/* 🌟 5 METONÍMIAS */
+{
+    question: "“Li Machado de Assis ontem.” — Qual figura?",
+    options: ["Metonímia", "Metáfora", "Ironia", "Comparação"],
+    answer: 0
+},
+{
+    question: "“Comprei um Nike novo.”",
+    options: ["Metonímia", "Eufemismo", "Metáfora", "Antítese"],
+    answer: 0
+},
+{
+    question: "“Bebi um copo de água.” (recipiente pelo conteúdo)",
+    options: ["Metonímia", "Ironia", "Metáfora", "Paradoxo"],
+    answer: 0
+},
+{
+    question: "“O Brasil venceu o jogo.” (país pela seleção)",
+    options: ["Metonímia", "Metáfora", "Comparação", "Ironia"],
+    answer: 0
+},
+{
+    question: "“Respeite os cabelos brancos.”",
+    options: ["Metonímia", "Eufemismo", "Antítese", "Hipérbole"],
+    answer: 0
+},
+
+/* 🌟 5 ANTÍTESES */
+{
+    question: "“Ele riu, ela chorou.” — Qual figura?",
+    options: ["Antítese", "Metonímia", "Ironia", "Paradoxo"],
+    answer: 0
+},
+{
+    question: "“Do amor ao ódio foi um passo.”",
+    options: ["Antítese", "Hipérbole", "Metáfora", "Comparação"],
+    answer: 0
+},
+{
+    question: "“Era rico de sonhos e pobre de dinheiro.”",
+    options: ["Antítese", "Metonímia", "Ironia", "Hipérbole"],
+    answer: 0
+},
+{
+    question: "“Luz e trevas se encontraram.”",
+    options: ["Antítese", "Paradoxo", "Metáfora", "Sinestesia"],
+    answer: 0
+},
+{
+    question: "“Ele fala baixo, ela fala alto.”",
+    options: ["Antítese", "Comparação", "Eufemismo", "Hipérbole"],
+    answer: 0
+},
+
+/* 🌟 5 PARADOXOS */
+{
+    question: "“O silêncio gritava na sala.” — Qual figura?",
+    options: ["Paradoxo", "Personificação", "Ironia", "Antítese"],
+    answer: 0
+},
+{
+    question: "“Menos é mais.”",
+    options: ["Paradoxo", "Metonímia", "Comparação", "Metáfora"],
+    answer: 0
+},
+{
+    question: "“Chorou de alegria.”",
+    options: ["Paradoxo", "Antítese", "Hipérbole", "Ironia"],
+    answer: 0
+},
+{
+    question: "“Vivo morto por dentro.”",
+    options: ["Paradoxo", "Eufemismo", "Metáfora", "Metonímia"],
+    answer: 0
+},
+{
+    question: "“Tenho tudo e não tenho nada.”",
+    options: ["Paradoxo", "Metáfora", "Ironia", "Antítese"],
+    answer: 0
+},
+
+/* 🌟 5 HIPÉRBOLES */
+{
+    question: "“Estou morrendo de fome.” — Qual figura?",
+    options: ["Hipérbole", "Eufemismo", "Ironia", "Metáfora"],
+    answer: 0
+},
+{
+    question: "“Chorei rios de lágrimas.”",
+    options: ["Hipérbole", "Paradoxo", "Metonímia", "Metáfora"],
+    answer: 0
+},
+{
+    question: "“Já te falei um milhão de vezes!”",
+    options: ["Hipérbole", "Antítese", "Personificação", "Ironia"],
+    answer: 0
+},
+{
+    question: "“Morreu de tanto rir.”",
+    options: ["Hipérbole", "Eufemismo", "Metáfora", "Comparação"],
+    answer: 0
+},
+{
+    question: "“Corri mais rápido que o vento.”",
+    options: ["Hipérbole", "Comparação", "Metonímia", "Ironia"],
+    answer: 0
+},
+
+/* 🌟 5 IRONIAS */
+{
+    question: "“Que ótima ideia chegar atrasado!”",
+    options: ["Ironia", "Metáfora", "Hipérbole", "Antítese"],
+    answer: 0
+},
+{
+    question: "“Nossa, que legal quebrar meu celular...”",
+    options: ["Ironia", "Eufemismo", "Metáfora", "Comparação"],
+    answer: 0
+},
+{
+    question: "“Adoro quando me ignoram.”",
+    options: ["Ironia", "Antítese", "Paradoxo", "Metonímia"],
+    answer: 0
+},
+{
+    question: "“Que pessoa educada! Gritou comigo o dia todo.”",
+    options: ["Ironia", "Hipérbole", "Metáfora", "Antítese"],
+    answer: 0
+},
+{
+    question: "“Só que não!”",
+    options: ["Ironia", "Metáfora", "Eufemismo", "Comparação"],
+    answer: 0
+},
+
+/* 🌟 5 EUFEMISMOS */
+{
+    question: "“Ele passou desta para melhor.”",
+    options: ["Eufemismo", "Ironia", "Metáfora", "Hipérbole"],
+    answer: 0
+},
+{
+    question: "“Ele não é muito inteligente.”",
+    options: ["Eufemismo", "Antítese", "Comparação", "Ironia"],
+    answer: 0
+},
+{
+    question: "“Ela está acima do peso.”",
+    options: ["Eufemismo", "Hipérbole", "Metáfora", "Ironia"],
+    answer: 0
+},
+{
+    question: "“Ele faltou com a verdade.”",
+    options: ["Eufemismo", "Metonímia", "Ironia", "Antítese"],
+    answer: 0
+},
+{
+    question: "“Ele bebeu um pouco além da conta.”",
+    options: ["Eufemismo", "Hipérbole", "Ironia", "Metáfora"],
+    answer: 0
+},
+
+/* 🌟 5 PERSONIFICAÇÕES */
+{
+    question: "“O vento cantava entre as árvores.”",
+    options: ["Personificação", "Metáfora", "Paradoxo", "Comparação"],
+    answer: 0
+},
+{
+    question: "“A lua sorriu para mim.”",
+    options: ["Personificação", "Metonímia", "Ironia", "Metáfora"],
+    answer: 0
+},
+{
+    question: "“A cidade acordou agitada.”",
+    options: ["Personificação", "Hipérbole", "Comparação", "Eufemismo"],
+    answer: 0
+},
+{
+    question: "“O relógio correu o dia inteiro.”",
+    options: ["Personificação", "Metáfora", "Antítese", "Metonímia"],
+    answer: 0
+},
+{
+    question: "“O mar abraçou a praia.”",
+    options: ["Personificação", "Ironia", "Paradoxo", "Comparação"],
+    answer: 0
+},
+
+/* 🌟 5 ONOMATOPEIAS */
+{
+    question: "“O relógio fazia tic-tac.”",
+    options: ["Onomatopeia", "Metáfora", "Eufemismo", "Hipérbole"],
+    answer: 0
+},
+{
+    question: "“O gato fez miau.”",
+    options: ["Onomatopeia", "Metonímia", "Ironia", "Antítese"],
+    answer: 0
+},
+{
+    question: "“A porta bateu: PAM!”",
+    options: ["Onomatopeia", "Metáfora", "Paradoxo", "Comparação"],
+    answer: 0
+},
+{
+    question: "“O carro passou: Vruuum!”",
+    options: ["Onomatopeia", "Metáfora", "Metonímia", "Ironia"],
+    answer: 0
+},
+{
+    question: "“O telefone tocou: Trim Trim!”",
+    options: ["Onomatopeia", "Ironia", "Eufemismo", "Hipérbole"],
+    answer: 0
+},
+
+/* 🌟 5 ANÁFORAS */
+{
+    question: "“Eu quero paz. Eu quero calma. Eu quero sossego.”",
+    options: ["Anáfora", "Metáfora", "Antítese", "Eufemismo"],
+    answer: 0
+},
+{
+    question: "“Nada mudou. Nada melhorou. Nada avançou.”",
+    options: ["Anáfora", "Hipérbole", "Ironia", "Comparação"],
+    answer: 0
+},
+{
+    question: "“Sempre sonhei, sempre desejei, sempre busquei.”",
+    options: ["Anáfora", "Metáfora", "Antítese", "Paradoxo"],
+    answer: 0
+},
+{
+    question: "“Aqui se luta, aqui se vence, aqui se cresce.”",
+    options: ["Anáfora", "Metonímia", "Eufemismo", "Hipérbole"],
+    answer: 0
+},
+{
+    question: "“Era dor, era medo, era angústia.”",
+    options: ["Anáfora", "Ironia", "Metáfora", "Comparação"],
+    answer: 0
+},
+
+/* 🌟 5 ANTÔNOMASIAS */
+{
+    question: "“O Rei do Futebol” para Pelé.",
+    options: ["Antonomásia", "Metáfora", "Comparação", "Ironia"],
+    answer: 0
+},
+{
+    question: "“A Cidade Maravilhosa” para o Rio de Janeiro.",
+    options: ["Antonomásia", "Metonímia", "Eufemismo", "Hipérbole"],
+    answer: 0
+},
+{
+    question: "“O Poeta dos Escravos” para Castro Alves.",
+    options: ["Antonomásia", "Comparação", "Metáfora", "Ironia"],
+    answer: 0
+},
+{
+    question: "“O Bruxo de Cosme Velho” para Machado de Assis.",
+    options: ["Antonomásia", "Sinestesia", "Metáfora", "Antítese"],
+    answer: 0
+},
+{
+    question: "“A Terra da Garoa” para São Paulo.",
+    options: ["Antonomásia", "Metonímia", "Ironia", "Eufemismo"],
+    answer: 0
+},
+
+/* 🌟 5 SINESTESIAS */
+{
+    question: "“Um perfume doce invadiu o ar.”",
+    options: ["Sinestesia", "Metáfora", "Comparação", "Eufemismo"],
+    answer: 0
+},
+{
+    question: "“Ouvi um som quente vindo dali.”",
+    options: ["Sinestesia", "Metonímia", "Personificação", "Antítese"],
+    answer: 0
+},
+{
+    question: "“A voz dela é macia.”",
+    options: ["Sinestesia", "Metáfora", "Ironia", "Comparação"],
+    answer: 0
+},
+{
+    question: "“Um olhar frio percorreu a sala.”",
+    options: ["Sinestesia", "Hipérbole", "Metonímia", "Antítese"],
+    answer: 0
+},
+{
+    question: "“O sabor amargo da derrota.”",
+    options: ["Sinestesia", "Metáfora", "Ironia", "Eufemismo"],
+    answer: 0
+}
+
+];
+
+// 👉 Embaralhar as perguntas automaticamente
+questions.sort(() => Math.random() - 0.5);
+
+let current = 0;
+let scoreCorrect = 0;
+let scoreWrong = 0;
+
+function loadQuestion() {
+    document.getElementById("result").innerHTML = "";
+    const q = questions[current];
+    document.getElementById("questionBox").innerHTML =
+        `<div class='question'><b>${current+1}.</b> ${q.question}</div>`;
+    
+    let optionsHTML = "";
+    q.options.forEach((opt, index) => {
+        optionsHTML += `<div class='option' onclick='checkAnswer(this, ${index})'>${opt}</div>`;
+    });
+    document.getElementById("optionsBox").innerHTML = optionsHTML;
+}
+
+function checkAnswer(element, index) {
+    const q = questions[current];
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(o => o.style.pointerEvents = "none");
+
+    if (index === q.answer) {
+        element.classList.add("correct");
+        scoreCorrect++;
+    } else {
+        element.classList.add("wrong");
+        options[q.answer].classList.add("correct");
+        scoreWrong++;
+    }
+}
+
+function nextQuestion() {
+    current++;
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-box").innerHTML =
+            `<h2>Resultado final</h2>
+            <p>✔️ Acertos: <b>${scoreCorrect}</b></p>
+            <p>❌ Erros: <b>${scoreWrong}</b></p>`;
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
